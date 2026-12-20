@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A home server project covering Linux administration, container deployment, time-series energy monitoring and recovery testing.">
+  <title>Homeserver monitoring and energy | Ewan Moorcroft</title>
+  <link rel="canonical" href="https://ewanmoorcroft.github.io/projects/homeserver/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Homeserver monitoring and energy | Ewan Moorcroft">
+  <meta property="og:description" content="A private Linux dashboard for resource trends, CPU package energy and recovery checks.">
+  <meta property="og:url" content="https://ewanmoorcroft.github.io/projects/homeserver/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="identity" href="/" aria-label="Ewan Moorcroft home">Ewan Moorcroft<span>Data science / Machine learning</span></a>
+    <nav aria-label="Main navigation"><a href="/projects/" aria-current="page">Projects</a><a href="/cv/">CV</a><a href="/contact/">Contact</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap page-intro">
+      <p class="eyebrow">INDEPENDENT PROJECT</p>
+      <h1>Homeserver monitoring and energy</h1>
+      <p class="introduction">From a headless Ubuntu installation to a private dashboard with resource trends, service checks and measured CPU energy.</p>
+      <a class="text-link" href="/projects/">Back to projects</a>
+    </section>
+    <section class="wrap work-index" aria-label="Case study">
+      <article class="work-entry">
+        <div>
+          <h2>From a counter to a useful time series</h2>
+          <p>Linux exposes the CPU package's cumulative energy counter. A scheduled collector validates consecutive readings, accounts for counter wraparound, and records measured intervals in SQLite. Aggregation allocates intervals across hour boundaries, weights average power by observed time, and shows how much of the selected period was measured.</p>
+          <dl class="project-facts">
+            <div><dt>Stack</dt><dd>Ubuntu / systemd / Python / SQLite / FastAPI / Docker Compose</dd></div>
+            <div><dt>Verification</dt><dd>Counter-wrap and gap tests, health checks against running services, and a disposable SQLite restore</dd></div>
+            <div><dt>Status</dt><dd>Private dashboard and monitoring running; synthetic public showcase in preparation</dd></div>
+            <div><dt>Scope</dt><dd>CPU-package energy. Measuring the entire machine at the outlet is a separate hardware task.</dd></div>
+          </dl>
+        </div>
+        <figure class="pipeline-preview">
+          <h3>Monitoring pipeline</h3>
+          <ol class="workflow"><li>Read hardware counters</li><li>Validate elapsed time</li><li>Store energy intervals</li><li>Explore trends</li></ol>
+          <figcaption>Missing measurements remain gaps so the dashboard can show coverage alongside kWh.</figcaption>
+        </figure>
+      </article>
+      <article class="coursework-item">
+        <h2>Operating the system</h2>
+        <p>Service checks cover a containerised FastAPI application, Home Assistant and the private portfolio preview. Deployment and restart configuration is versioned. Work on the project includes testing access after firewall changes and rehearsing a restore from an encrypted repository.</p>
+        <p>The administration interfaces are accessed through private connections. A standalone example using synthetic telemetry has been tested locally. Its public release is still in preparation.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 Ewan Moorcroft</span><a href="/privacy/">Privacy</a><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
